@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Trade Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise reference manual for trade compliance professionals — calm, exact, form-like.
+   IDEA: a customs practitioner's handbook with tabbed chapters; entries filed like declaration fields.
+   PICTURE: the overview's two shipment-lifecycle strips (import, export), then the chapters themselves.
+   COLOUR and TYPE: white ground, black ink; CBP-stamp red marks imports, cobalt marks exports. Plex Condensed + Plex Sans.
+   LAYOUT: title band, sticky chapter tabs + search + side filter, group links, card grids or tables; stacks under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#121212,#ececec);--mute:light-dark(#596069,#a3a8b0);--line:light-dark(#d9dce1,#2c3036);--card:light-dark(#f6f7f9,#1a1d21);--imp:light-dark(#b8122b,#ff6b7d);--exp:light-dark(#1546c4,#7da2ff);--both:light-dark(#3b4048,#c3c7cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+a{color:var(--exp)}
+:focus-visible{outline:3px solid var(--exp);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+html{scroll-padding-top:170px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(24px,3.5vw,44px) 0 18px}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{color:var(--mute);margin:10px 0 0;max-width:72ch}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Global trade reference</h1>
+  <p>A working handbook for trade compliance: how the mechanics work, the projects you'll run, the cases you'll see, who the players are, the laws, forms and deadlines behind it all, the tools, a glossary, and where to follow what's changing. Written from a US practice perspective.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.nav{display:flex;gap:4px;overflow-x:auto;padding-top:10px;scrollbar-width:thin}
+.nav button{flex:none;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer;font:600 17px "IBM Plex Sans Condensed",sans-serif;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.nav button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+.search{flex:1 1 240px;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--card);font-size:16px}
+.chips{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chips button{border:0;background:var(--card);height:44px;padding:0 14px;cursor:pointer;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.links{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.links:empty{display:none}
+.links button{flex:none;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:none;cursor:pointer;white-space:nowrap}
+.links button:hover{border-color:var(--ink)}
+@media(max-width:900px){.bar{position:static}html{scroll-padding-top:12px}}
+</style>
+<div class="bar"><div class="wrap">
+  <nav class="nav" id="nav" aria-label="Chapters"></nav>
+  <div class="ctrl">
+    <input class="search" id="q" type="search" placeholder="Search the whole guide…" aria-label="Search the whole guide">
+    <div class="chips" role="group" aria-label="Filter by side">
+      <button data-f="All" aria-pressed="true">All</button><button data-f="Import" aria-pressed="false">Import</button><button data-f="Export" aria-pressed="false">Export</button>
+    </div>
+  </div>
+  <div class="links" id="links"></div>
+</div></div>
+
+<style>
+main{padding-block:26px 56px}
+.intro{max-width:75ch;font-size:17px;margin:0 0 26px}
+.sec{margin-bottom:38px}
+.sec h2{font-size:26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.sec h2 small{font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--both);border-radius:8px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card.import{border-left-color:var(--imp)}.card.export{border-left-color:var(--exp)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:19px}
+.card p{margin:0;font-size:15px}
+.card .x{color:var(--mute);font-size:14px}.card .x b{color:var(--ink);font-weight:600}
+.badge{flex:none;font:700 12px "IBM Plex Sans Condensed",sans-serif;padding:2px 8px;border-radius:4px;border:1.5px solid var(--both);color:var(--both)}
+.badge.import{border-color:var(--imp);color:var(--imp)}.badge.export{border-color:var(--exp);color:var(--exp)}
+.lk{font-size:14px;overflow-wrap:anywhere;margin-top:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td:nth-child(2){font-weight:600;white-space:nowrap}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+mark{background:color-mix(in srgb,var(--exp) 22%,transparent);color:inherit;border-radius:2px}
+.crumb{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}td:nth-child(2){white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+/* overview */
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:f}
+.flow li{counter-increment:f;position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:12px 14px 14px;font-size:14px}
+.flow li::before{content:counter(f);display:block;font:700 26px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--c);margin-bottom:6px}
+.flow li b{display:block;font-size:15px;margin-bottom:2px}
+.flow.i{--c:var(--imp)}.flow.e{--c:var(--exp)}.flow.p{--c:var(--both)}
+.go{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.go button{text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:44px}
+.go button:hover{border-color:var(--ink)}
+.go b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:18px}
+/* explainers */
+.exs{display:grid;gap:10px}
+.ex{border:1px solid var(--line);border-left:4px solid var(--both);border-radius:8px;background:var(--card)}
+.ex.import{border-left-color:var(--imp)}.ex.export{border-left-color:var(--exp)}
+.ex summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary h3{font-size:21px}
+.ex summary .s{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.ex summary .s::after{content:" Read more ▾";color:var(--exp);font-weight:500}
+.ex[open] summary .s::after{content:" Close ▴"}
+.ex .body{padding:4px 18px 20px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 8px 0;max-width:100%}
+.ex .body p,.ex .body li{max-width:78ch;font-size:16px}
+.ex .body h4{font:600 18px "IBM Plex Sans Condensed",sans-serif;margin:22px 0 6px}
+.ex .body ul,.ex .body ol{padding-left:1.3em}
+.ex .body li{margin-bottom:6px}
+.ex .body table{margin:10px 0;font-size:14px;display:block;overflow-x:auto}
+.ex .body td,.ex .body th{min-width:9em}
+.ex .body td:nth-child(2){white-space:normal;font-weight:400}
+.anat{display:flex;flex-wrap:wrap;gap:8px 6px;margin:16px 0 8px;align-items:flex-start}
+.anat span{display:flex;flex-direction:column;align-items:center;max-width:10.5em}
+.anat b{font:700 clamp(18px,3vw,24px) "IBM Plex Sans Condensed",sans-serif;padding:6px 10px;border-radius:6px;background:var(--card);border:1.5px solid var(--ink);white-space:nowrap}
+.anat i{font-style:normal;font-size:12.5px;line-height:1.3;color:var(--mute);margin-top:6px;text-align:center}
+.note{border-left:3px solid var(--exp);padding:8px 12px;background:var(--card);border-radius:0 6px 6px 0;font-size:15px}
+.go span{font-size:14px;color:var(--mute)}
+</style>
+<main class="wrap" id="main"></main>
+
+<footer class="wrap" style="padding-bottom:40px;font-size:13px;color:var(--mute)">A reference summarizing US and international trade law at a general level. It is not legal advice. Thresholds, rates, deadlines and program status change, so verify against 19 CFR, the EAR, the ITAR, OFAC regulations and current agency guidance before advising a client.</footer>
+
+<script>
+{
+/* item: [name, side ('Import'|'Export'|'Both'|''), description, {label:text}, url] */
+const OVERVIEW=`
+<p class="intro">Trade compliance makes sure goods, software and technology cross borders legally, with the right paperwork and the right amount of duty, and helps companies lower duty spend and enforcement risk. Almost all of the work falls into four areas.</p>
+<div class="pill">
+ <article class="card import"><div class="ch"><h3>Customs & import compliance</h3><span class="badge import">Import</span></div><p>Classifying, valuing and determining the origin of goods; filing entries correctly; paying the right duties; managing CBP audits, penalties and forced-labor rules.</p></article>
+ <article class="card export"><div class="ch"><h3>Export controls</h3><span class="badge export">Export</span></div><p>Deciding whether a product, software or technology needs a license (EAR or ITAR), to where and to whom, and documenting it on every shipment and technology release.</p></article>
+ <article class="card export"><div class="ch"><h3>Sanctions</h3><span class="badge export">Export</span></div><p>Keeping clients out of prohibited dealings with sanctioned countries, entities and people (OFAC and foreign regimes), across sales, sourcing and payments.</p></article>
+ <article class="card"><div class="ch"><h3>Trade strategy & duty savings</h3><span class="badge">Both</span></div><p>Lowering landed cost and tariff exposure: FTAs, drawback, FTZs, first sale, sourcing and origin planning, and tariff scenario modeling.</p></article>
+</div>
+<section class="sec" style="margin-top:34px"><h2>Life of an import</h2>
+<ol class="flow i"><li><b>Source & classify</b>Pick the HTS code, origin and value before the goods ship.</li><li><b>ISF filed</b>10+2 data due 24 hours before ocean loading abroad.</li><li><b>Arrival & entry</b>Entry (3461) filed and goods released by CBP and partner agencies.</li><li><b>Entry summary</b>7501 filed and duties paid within 10 working days.</li><li><b>Corrections window</b>PSCs before liquidation; reconciliation if values are open.</li><li><b>Liquidation</b>Duties final, about 314 days after entry.</li><li><b>Protest window</b>180 days to challenge; drawback claims up to 5 years.</li></ol></section>
+<section class="sec"><h2>Life of an export</h2>
+<ol class="flow e"><li><b>Jurisdiction</b>ITAR, EAR or not subject?</li><li><b>Classify</b>Find the USML category or ECCN (or EAR99).</li><li><b>Screen</b>Check every party against restricted lists and red flags.</li><li><b>Authorize</b>No license needed, license exception, or license application.</li><li><b>File & document</b>EEI in ACE, ITN and DCS on the paperwork.</li><li><b>Ship & deliver</b>Incoterm decides who handles each step.</li><li><b>Keep records</b>Generally 5 years (OFAC: 10).</li></ol></section>
+<section class="sec"><h2>How a typical advisory project runs</h2>
+<ol class="flow p"><li><b>Scope</b>Question, entities, years, products and countries in play.</li><li><b>Data request</b>ACE reports (e.g. ES-003), ERP data, BOMs, invoices, broker files.</li><li><b>Analyze</b>Test classifications, values, origin, screening and licenses; model savings.</li><li><b>Quantify</b>Exposure, refunds and savings in dollars.</li><li><b>Recommend</b>Findings, remediation roadmap, disclosure decisions.</li><li><b>Implement</b>Procedures, systems, training, filings.</li><li><b>Sustain</b>Monitoring, audits, managed services.</li></ol></section>
+<section class="sec"><h2>Who you'll work with</h2>
+<div class="grid">
+ <article class="card"><h3>Client side</h3><p>Trade compliance and customs managers, tax (indirect tax and transfer pricing), supply chain and logistics, procurement, legal and general counsel, finance, product engineering (for classification), and IT (for trade systems and data).</p></article>
+ <article class="card"><h3>Outside parties</h3><p>Licensed customs brokers, freight forwarders and carriers, trade counsel (law firms), suppliers providing origin and cost data, and the government agencies and courts in the Organizations chapter.</p></article>
+</div></section>
+<section class="sec"><h2>Chapters in this guide</h2><div class="go" id="go"></div></section>`;
+
+const S=[
+{id:'overview',name:'Overview',custom:true},
+{id:'how',name:'How it works',ex:true,intro:'Plain-English explainers of the mechanics behind the work: how to read the rules, how imports and duty programs actually run, and how export controls and sanctions decisions are made. Open any topic to read it.',g:[
+["Reading the rules",[
+["How to read a legal citation like “19 U.S.C. §1592”","Both","What each part of a statute, regulation, ruling or court citation means, and why practitioners call laws by numbers.",`
+<div class="anat"><span><b>19</b><i>Title: the subject area (Customs Duties)</i></span><span><b>U.S.C.</b><i>United States Code: laws passed by Congress</i></span><span><b>§1592</b><i>Section: penalties for fraud, gross negligence and negligence</i></span><span><b>(c)</b><i>Subsection: maximum penalties</i></span><span><b>(4)</b><i>Paragraph: prior disclosure</i></span></div>
+<p>So <b>19 U.S.C. §1592(c)(4)</b> reads “Title 19 of the United States Code, section 1592, subsection (c), paragraph (4)”. In conversation people just say “fifteen ninety-two”. The § symbol means “section”; §§ means “sections”.</p>
+<h4>Statutes vs. regulations</h4>
+<div class="anat"><span><b>19</b><i>Title</i></span><span><b>CFR</b><i>Code of Federal Regulations: agency rules</i></span><span><b>152</b><i>Part: classification and appraisement</i></span><span><b>.103</b><i>Section 152.103: transaction value</i></span><span><b>(a)</b><i>Paragraph: price actually paid or payable</i></span></div>
+<ul><li><b>U.S.C.</b> is the law Congress passed, arranged by subject. <b>CFR</b> holds the regulations agencies write to carry those laws out. Both use titles, but CFR numbering is different from U.S.C. numbering.</li>
+<li>A regulation section number repeats its part number: section <b>152.103</b> lives in <b>Part 152</b>.</li>
+<li>Within 19 CFR, Chapter I is CBP (Parts 0–199), Chapter II is the USITC and Chapter III is Commerce (AD/CVD is Part 351).</li></ul>
+<h4>The titles you'll use</h4>
+<table><thead><tr><th>Title</th><th>In the U.S. Code</th><th>In the CFR</th></tr></thead><tbody>
+<tr><td>19</td><td>Customs duties: Tariff Act, Trade Acts, FTZ Act</td><td>CBP, USITC and Commerce AD/CVD rules</td></tr>
+<tr><td>15</td><td>Commerce and trade</td><td>EAR (Parts 730–774), Foreign Trade Regulations (Part 30), FTZ Board (Part 400)</td></tr>
+<tr><td>22</td><td>Foreign relations: Arms Export Control Act (§2778)</td><td>ITAR (Parts 120–130)</td></tr>
+<tr><td>31</td><td>Money and finance</td><td>OFAC sanctions (Chapter V)</td></tr>
+<tr><td>50</td><td>War and national defense: IEEPA (§1701 et seq.), ECRA (§4801 et seq.)</td><td>—</td></tr>
+<tr><td>28</td><td>Judiciary: CIT jurisdiction (§1581)</td><td>—</td></tr></tbody></table>
+<h4>“Section 232” is not 19 U.S.C. §232</h4>
+<p>Laws have their own internal section numbers, and those become nicknames. <b>Section 232</b> of the Trade Expansion Act of 1962 is codified at 19 U.S.C. §1862. <b>Section 301</b> of the Trade Act of 1974 is at 19 U.S.C. §2411, and <b>Section 201</b> is at §2251. For the Tariff Act of 1930 there's a shortcut: add 1000. Section 592 is §1592, Section 514 (protests) is §1514, Section 307 (forced labor) is §1307 and Section 337 is §1337.</p>
+<h4>Other citations you'll see</h4>
+<ul><li><b>Pub. L. 114-125</b>: a public law, here the 125th law of the 114th Congress (TFTEA).</li>
+<li><b>91 FR 1234</b>: Federal Register volume 91 (the 2026 volume), page 1234. Proposed and final rules, notices and proclamations appear here first, then final rules are compiled into the CFR.</li>
+<li><b>et seq.</b>: “and the sections that follow”.</li>
+<li><b>Supp. No. 1 to Part 774</b>: a supplement attached to a CFR part. The CCL itself is a supplement.</li>
+<li><b>Proclamation 9705</b> or <b>E.O. 14xxx</b>: presidential proclamations and executive orders, often the legal instrument for tariffs.</li>
+<li><b>NY N312345</b>: a New York ruling from CBP's National Commodity Specialist Division. <b>HQ H301234</b>: a Headquarters ruling from Regulations & Rulings, usually more complex or a reconsideration.</li>
+<li><b>T.D.</b> (Treasury Decision) and <b>CBP Dec.</b>: published customs decisions and rules.</li>
+<li><b>Slip Op. 25-10</b>: a CIT opinion number (year, sequence). <b>123 F.4th 456 (Fed. Cir. 2025)</b>: volume 123 of the Federal Reporter, 4th series, page 456.</li>
+<li><b>CSMS # 12345678</b>: a numbered CBP Cargo Systems Messaging Service message.</li></ul>
+<h4>How much weight each source carries</h4>
+<ol><li>The Constitution and statutes (U.S.C.).</li><li>Regulations (CFR), which have the force of law if validly issued.</li><li>Court decisions (Supreme Court, Federal Circuit, then CIT) interpreting them.</li><li>CBP rulings: binding on CBP for the transaction ruled on, persuasive otherwise.</li><li>Agency guidance: CSMS messages, FAQs, Informed Compliance Publications. Helpful, but not law.</li></ol>`],
+["How to read an HTS number","Import","Every digit of a tariff number, from the international chapter to the US statistical suffix, plus what Chapters 98 and 99 are for.",`
+<div class="anat"><span><b>84</b><i>Chapter: machinery and mechanical appliances</i></span><span><b>71</b><i>Heading 8471: automatic data processing machines</i></span><span><b>.30</b><i>Subheading 8471.30: portable machines (6 digits, international)</i></span><span><b>.01</b><i>US rate line: 8 digits set the duty rate</i></span><span><b>00</b><i>Statistical suffix: 10 digits for trade data</i></span></div>
+<p><b>8471.30.0100</b> covers laptop computers. The first 6 digits are the same in every Harmonized System country. Digits 7–8 are national and set the US duty rate. Digits 9–10 are for statistics only, but the full 10 digits must be reported on the entry.</p>
+<ul><li>The HTSUS has 22 <b>sections</b> and 99 <b>chapters</b>. Section and chapter notes are legally binding and often decide classification.</li>
+<li>Chapters 1–97 are the regular product chapters.</li>
+<li><b>Chapter 98</b> holds special classification provisions, such as US goods returned (9801) and goods assembled abroad (9802).</li>
+<li><b>Chapter 99</b> holds temporary and additional duties. Special tariffs such as Section 232 and 301 are usually implemented as 9903.xx.xx numbers reported <i>in addition to</i> the product's regular number.</li>
+<li>Each line shows a <b>General</b> rate (normal trade relations), a <b>Special</b> column with program codes for FTAs and preference programs, and a <b>Column 2</b> rate for a few countries without NTR status.</li>
+<li>The <b>General Notes</b> at the front of the schedule define the FTAs and programs (USMCA is General Note 11).</li></ul>`],
+["How to read an ECCN","Export","What each character of an Export Control Classification Number tells you.",`
+<div class="anat"><span><b>5</b><i>Category 5: telecommunications and information security</i></span><span><b>A</b><i>Product group A: systems, equipment and components</i></span><span><b>0</b><i>Type of control: 0 = national security (Wassenaar)</i></span><span><b>02</b><i>Entry number within the group</i></span><span><b>.a</b><i>Paragraph: the specific item described</i></span></div>
+<ul><li><b>Categories 0–9:</b> 0 nuclear and miscellaneous, 1 materials and chemicals, 2 materials processing, 3 electronics, 4 computers, 5 telecom (Part 1) and information security (Part 2), 6 sensors and lasers, 7 navigation and avionics, 8 marine, 9 aerospace and propulsion.</li>
+<li><b>Product groups:</b> A equipment and components, B test, inspection and production equipment, C materials, D software, E technology.</li>
+<li><b>Third character:</b> generally 0 national security, 1 missile technology, 2 nuclear, 3 chemical/biological, 9 anti-terrorism and other. Entries in the 600 series (e.g. 9A610) and the 9x515 entries hold items that moved off the USML.</li>
+<li>Each ECCN entry lists its reasons for control, license exceptions available, and technical parameters. Classification means matching your item's specs to a specific paragraph, not just the five characters.</li>
+<li>Items subject to the EAR that fit no ECCN are <b>EAR99</b>.</li></ul>`],
+["How a new tariff reaches the border","Import","The path from a legal authority to a duty actually collected on an entry: investigations, proclamations, Chapter 99 numbers and CSMS guidance.",`
+<ol><li><b>Authority.</b> The government acts under a statute that permits it: Section 232 (Commerce investigates national security), Section 301 (USTR investigates unfair practices), Section 201 (USITC investigates import surges), AD/CVD law, or another authority.</li>
+<li><b>Investigation & comment.</b> Most authorities require an investigation, a report or findings, and often public comment or hearings, noticed in the Federal Register.</li>
+<li><b>Legal instrument.</b> The President issues a proclamation or executive order, or USTR or Commerce issues a notice. It's published in the Federal Register, usually with an annex that amends the HTSUS.</li>
+<li><b>HTSUS change.</b> The annex typically creates Chapter 99 subheadings (9903.xx.xx) stating the added rate and which products and countries are covered. The USITC posts the updated schedule.</li>
+<li><b>CBP implementation.</b> CBP issues CSMS messages with filing instructions: which Chapter 99 numbers to report, effective dates, in-transit rules, how measures stack, and exclusions.</li>
+<li><b>Filing.</b> The importer or broker reports the Chapter 99 number on the entry line alongside the regular HTS number. ACE calculates the extra duty.</li>
+<li><b>Adjustments.</b> Exclusions, amendments, rate changes and court decisions follow the same path: Federal Register, HTSUS, CSMS.</li></ol>
+<p class="note">Effective dates usually key off when goods are entered (or withdrawn from a warehouse or FTZ) for consumption, not when they were ordered or shipped. In-transit exceptions are written measure by measure.</p>`]]],
+["Import mechanics",[
+["Entry to liquidation: the life of an import","Import","Every step from pre-arrival filings through payment, corrections, liquidation and the protest window.",`
+<ol><li><b>Before arrival.</b> Ocean shipments need an ISF (10+2) 24 hours before loading abroad. The importer needs a customs bond and an importer number (CBP Form 5106) and usually appoints a broker by power of attorney.</li>
+<li><b>Entry (release).</b> Within 15 days of arrival, the broker files entry data (CBP Form 3461 or its electronic equivalent) with the partner agency data required for the goods. CBP and the other agencies release the cargo, hold it for exam, or refuse it.</li>
+<li><b>Entry summary.</b> Within 10 working days of release, the CBP Form 7501 data is filed: HTS numbers, value, origin, special program claims and duties. Duties are paid then or, under the Periodic Monthly Statement, by the 15th working day of the following month.</li>
+<li><b>Post-summary period.</b> Errors can be fixed with a Post Summary Correction (within 300 days of entry and at least 15 days before scheduled liquidation). Entries flagged for reconciliation stay open for later value, classification or FTA adjustments.</li>
+<li><b>CBP review.</b> CBP may send a CBP Form 28 (Request for Information) or CBP Form 29 (Notice of Action) proposing or making a change.</li>
+<li><b>Liquidation.</b> CBP finalizes duties, usually about 314 days after entry, and posts a notice in ACE. CBP can extend liquidation (up to 4 years from entry) and must suspend it when required, such as during AD/CVD reviews. If CBP doesn't act within a year and no extension applies, the entry is <i>deemed</i> liquidated as filed.</li>
+<li><b>After liquidation.</b> CBP can reliquidate on its own within 90 days. The importer can protest within 180 days. A denied protest can go to the CIT within 180 days. Bills and refunds include interest.</li></ol>
+<p class="note">Liquidation is the line between easy and hard fixes. Before it, a PSC corrects an error simply. After it, you need a protest, a prior disclosure or litigation.</p>`],
+["Classification step by step","Import","How a classifier moves from product facts to a defensible 10-digit HTS number using the GRIs.",`
+<ol><li><b>Get the facts.</b> What it is, what it's made of (by weight and value), how it works, its principal use, how it's sold and packaged. Specs, photos and samples help.</li>
+<li><b>Find candidate headings.</b> Use the section and chapter notes first. They often include or exclude products outright.</li>
+<li><b>GRI 1.</b> Classify by the terms of the headings and the legal notes. Most products are settled here.</li>
+<li><b>GRI 2.</b> (a) Incomplete, unfinished or unassembled goods are classified as the finished article if they have its essential character. (b) Mixtures and composite goods are then sent to GRI 3.</li>
+<li><b>GRI 3.</b> When two or more headings apply: (a) the most specific description wins; (b) otherwise, the component giving essential character; (c) otherwise, the heading that comes last numerically.</li>
+<li><b>GRI 4.</b> Goods that fit nowhere go to the heading for the goods they're most akin to.</li>
+<li><b>GRI 5.</b> Cases, containers and packing are classified with the goods when normally sold with them.</li>
+<li><b>GRI 6.</b> Repeat the same logic at the subheading level, comparing only subheadings at the same level.</li>
+<li><b>Check authority.</b> Read the WCO Explanatory Notes, search CBP rulings in CROSS, and check CIT and Federal Circuit cases.</li>
+<li><b>Document it.</b> Record the rationale and sources. Consider a binding ruling for high-value or uncertain items.</li></ol>
+<h4>Concepts that come up constantly</h4>
+<ul><li><b>Eo nomine provisions</b> name an article (“bicycles”) and cover all its forms. <b>Use provisions</b> (“parts of machines of heading 8471”) depend on how the class of goods is principally used in the US, under the Additional US Rules of Interpretation.</li>
+<li><b>“Parts” vs. accessories</b> is a classic dispute: parts are integral to the article's function.</li>
+<li><b>“Other” or “basket” provisions</b> apply only when nothing more specific fits.</li></ul>`],
+["Customs valuation: building the dutiable value","Import","How transaction value is built up from the invoice price, what's added and removed, and how related-party prices are supported.",`
+<ol><li><b>Start with the price actually paid or payable</b> for goods sold for export to the US, including indirect payments to the seller.</li>
+<li><b>Add, if not already included:</b> packing costs paid by the buyer, selling commissions, the value of assists, royalties and license fees that are a condition of sale, and proceeds of resale that go to the seller.</li>
+<li><b>Exclude, if separately identified:</b> international freight and insurance, US duties and fees, costs of post-import construction, assembly or maintenance, and certain financing charges. Buying commissions are not dutiable.</li>
+<li><b>Convert currency</b> using the rate in effect on the date of exportation.</li>
+<li><b>Check the transaction qualifies.</b> Transaction value can't be used if there are certain restrictions on the buyer's use, conditions that can't be valued, or a related-party price that isn't acceptable.</li>
+<li><b>If it fails, go down the hierarchy:</b> identical merchandise, similar merchandise, deductive value (US resale price minus costs) and computed value (cost of production plus profit). Deductive and computed can be swapped at the importer's request.</li></ol>
+<h4>Example</h4>
+<table><tbody><tr><td>Invoice price (FOB foreign port)</td><td>$100,000</td></tr><tr><td>+ Molds supplied free to the factory (assist, apportioned)</td><td>$4,000</td></tr><tr><td>+ Royalty paid to the seller's parent as a condition of sale</td><td>$5,000</td></tr><tr><td>− Buying agent's commission included in the price</td><td>$(2,000)</td></tr><tr><td><b>Dutiable value</b></td><td><b>$107,000</b></td></tr></tbody></table>
+<h4>Related parties and transfer pricing</h4>
+<p>When buyer and seller are related, the price is accepted only if the <b>circumstances of sale</b> show the relationship didn't influence it (for example, the price is settled the way the industry normally prices, or it covers costs plus normal profit), or if it closely approximates a <b>test value</b>. Transfer pricing studies can help but aren't automatically accepted. Year-end TP adjustments that change the price must be reported, usually through reconciliation or PSCs.</p>`],
+["Rules of origin & FTA claims","Import","How a product qualifies for a free trade agreement, how the claim is made, and what supports it.",`
+<ol><li><b>Confirm the agreement covers the trade.</b> The goods must come from a partner country and meet the agreement's shipping rules.</li>
+<li><b>Classify the finished good</b> and its non-originating inputs. Origin rules are keyed to HTS numbers.</li>
+<li><b>Find the product-specific rule</b> in the agreement (in the HTSUS General Notes, e.g. General Note 11 for USMCA).</li>
+<li><b>Apply the test.</b> Goods qualify if they are <i>wholly obtained</i> in the region, made entirely from originating materials, or meet the product rule: a <b>tariff shift</b>, a minimum <b>regional value content</b>, or both. De minimis allowances let a small share of non-originating material fail the shift. Accumulation counts partner-country production toward origin.</li>
+<li><b>Certify.</b> The importer, exporter or producer completes a certification of origin with the required data elements.</li>
+<li><b>Claim.</b> The entry line carries the agreement's Special Program Indicator (for example “S” for USMCA). If not claimed at entry, many agreements allow a post-importation claim (USMCA: within 1 year).</li>
+<li><b>Keep records & expect verification.</b> CBP can verify the claim with the importer, exporter or producer. Unsupported claims are denied and can lead to penalties.</li></ol>
+<p class="note">Preferential origin (for FTA duty rates) and non-preferential origin (substantial transformation, used for marking and most special tariffs) are separate tests. A good can qualify for USMCA and still have a different country of origin for other purposes.</p>`],
+["How antidumping & countervailing duties work","Import","The AD/CVD lifecycle from petition to order, annual reviews and sunset, and what it means for importers.",`
+<ol><li><b>Petition.</b> A US industry files with Commerce and the USITC.</li>
+<li><b>ITC preliminary injury</b> (about 45 days). A negative finding ends the case.</li>
+<li><b>Commerce preliminary determination</b> (CVD around day 65, AD around day 140, both extendable). If affirmative, <b>liquidation is suspended</b> and importers start paying <b>cash deposits</b> at the preliminary rate.</li>
+<li><b>Final determinations</b> by Commerce, then the ITC.</li>
+<li><b>Order.</b> If both are affirmative, an order is issued listing company-specific rates and an “all others” rate. Non-market economies such as China have a country-wide rate for companies without a separate rate.</li>
+<li><b>Annual administrative reviews.</b> Each anniversary month, parties can request a review that sets final rates. Entries are then liquidated at the final rate, with refunds or bills plus interest. If no review is requested, entries liquidate at the deposit rate.</li>
+<li><b>Five-year sunset review</b> decides whether the order continues.</li></ol>
+<h4>Importer exposure</h4><ul><li>Final duties can be far higher than deposits, years after entry.</li><li>Importers must certify they weren't reimbursed by the exporter for AD/CVD.</li><li>Scope rulings and circumvention inquiries decide whether products are covered.</li><li>Evasion (e.g. transshipment) is investigated under EAPA.</li></ul>`],
+["Penalties & prior disclosure under §1592","Import","Culpability levels, maximum penalties, the case process, and how a prior disclosure caps exposure.",`
+<p>§1592 penalizes entering goods by means of a material false statement, document or omission. The penalty depends on <b>culpability</b>.</p>
+<table><thead><tr><th>Culpability</th><th>Meaning</th><th>Maximum penalty</th><th>With a valid prior disclosure</th></tr></thead><tbody>
+<tr><td>Negligence</td><td>Failure to use reasonable care</td><td>Lesser of domestic value or 2× loss of revenue (20% of dutiable value if no loss)</td><td>Interest on the loss of revenue</td></tr>
+<tr><td>Gross negligence</td><td>Wanton disregard of the facts or obligations</td><td>Lesser of domestic value or 4× loss of revenue (40% of dutiable value if no loss)</td><td>Interest on the loss of revenue</td></tr>
+<tr><td>Fraud</td><td>Knowing, intentional violation</td><td>Up to the domestic value of the goods</td><td>1× loss of revenue (10% of dutiable value if no loss)</td></tr></tbody></table>
+<p>Separately, CBP can require payment of the actual lost duties (§1592(d)) whatever the culpability.</p>
+<h4>The case process</h4><ol><li>Pre-penalty notice, with an opportunity to respond.</li><li>Penalty notice.</li><li>Petition for mitigation under §1618, using CBP's mitigation guidelines (19 CFR Part 171).</li><li>If unresolved, the government sues at the CIT, which decides the case fresh.</li></ol>
+<h4>Prior disclosure</h4><ul><li>Must be made before, or without knowledge of, a formal investigation.</li><li>Describes the circumstances of the violation and the entries affected.</li><li>Tenders the actual loss of revenue at disclosure or within 30 days after CBP calculates it.</li><li>The statute of limitations is 5 years from the violation (from discovery for fraud).</li></ul>`]]],
+["Duty programs",[
+["Foreign-Trade Zones: everything to know","Import","What an FTZ is, who runs it, how goods move in and out, the status types, benefits, costs, controls and what can go wrong.",`
+<h4>What it is</h4>
+<p>A Foreign-Trade Zone is a secured, CBP-supervised area in or near a port of entry that is treated as <b>outside US customs territory for duty purposes</b>. Foreign goods can be admitted without formal entry or duty payment. Duty is owed only when goods leave the zone for the US market, and not at all if they're exported. It is the US version of what many countries call a free zone or special economic zone.</p>
+<h4>Legal basis & who's who</h4>
+<ul><li><b>Foreign-Trade Zones Act of 1934</b> (19 U.S.C. §§81a–81u). FTZ Board rules are in 15 CFR Part 400; CBP rules in 19 CFR Part 146.</li>
+<li><b>FTZ Board:</b> the Secretaries of Commerce and Treasury, staffed by Commerce. It approves zones, sites and production authority.</li>
+<li><b>Grantee:</b> usually a port authority or economic development agency that holds the zone grant and charges fees.</li>
+<li><b>Operator:</b> runs the zone site day to day and is responsible to CBP. Often the company itself.</li>
+<li><b>User:</b> the company storing or processing goods in the zone.</li>
+<li><b>CBP port director:</b> <i>activates</i> the site and supervises it, mainly through audits and spot checks rather than physical guards.</li></ul>
+<h4>Types of sites</h4>
+<ul><li><b>General-purpose zones:</b> multi-user sites like industrial parks or port warehouses.</li>
+<li><b>Subzones:</b> sites dedicated to one company's operations, such as an auto plant or refinery.</li>
+<li><b>Alternative Site Framework (ASF):</b> the modern, faster way grantees organize zones, with <i>magnet sites</i> for multiple users and <i>usage-driven sites</i> designated for a single company.</li></ul>
+<h4>Statuses</h4>
+<table><thead><tr><th>Status</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Privileged foreign (PF)</td><td>Classification and value are locked at admission, before any processing. Duty is paid later at that locked-in classification and the rates in effect when goods are entered for consumption.</td></tr>
+<tr><td>Non-privileged foreign (NPF)</td><td>The default. Goods are classified and valued in their condition when they leave the zone. This is what makes inverted-tariff savings possible.</td></tr>
+<tr><td>Domestic</td><td>US-origin or duty-paid goods brought into the zone. No duty when they leave.</td></tr>
+<tr><td>Zone-restricted</td><td>Goods admitted only for export, destruction or storage. They can't go to the US market.</td></tr></tbody></table>
+<p class="note">Many recent special tariffs (for example certain Section 232 and 301 measures) require covered goods to be admitted in privileged foreign status, which blocks inverted-tariff savings on them. Check each measure's terms.</p>
+<h4>Benefits</h4>
+<ul><li><b>Duty exemption on re-exports:</b> goods exported from the zone never pay US duty.</li>
+<li><b>Duty deferral:</b> no duty until goods leave for the US market, which helps cash flow.</li>
+<li><b>Inverted tariff relief:</b> with production authority, finished goods can be entered at the finished product's lower rate instead of the components' rates.</li>
+<li><b>No duty on waste, scrap and yield loss</b> from production, if accounted for properly.</li>
+<li><b>Weekly entry:</b> one customs entry per week instead of per shipment. MPF is capped per entry, so the savings can be large.</li>
+<li><b>Direct delivery</b> lets qualifying goods go straight to the zone without stopping at the port.</li>
+<li><b>Exemption from state and local inventory taxes</b> on foreign and export-bound goods.</li>
+<li>Goods can be stored, tested, relabeled, repackaged, repaired and destroyed in the zone, and stored indefinitely.</li></ul>
+<h4>Restrictions</h4>
+<ul><li><b>Production</b> (manufacturing that changes the goods' classification) needs FTZ Board approval, through a notification and, if needed, a full application. The Board can limit or condition it.</li>
+<li>Retail trade isn't allowed in a zone.</li>
+<li>Some goods face limits or must be in privileged foreign status (certain AD/CVD goods, quota goods, many special tariffs).</li>
+<li>Partner agency rules (FDA, EPA, etc.) still apply.</li></ul>
+<h4>How goods move</h4><ol><li><b>Admission:</b> goods are admitted to the zone on CBP Form 214 (electronically in ACE), choosing the status.</li><li><b>Activity in the zone:</b> storage, manipulation or approved production, all tracked in the inventory system.</li><li><b>Exit:</b> to the US market by entry for consumption (often weekly entry, paying duty then); to another zone by zone-to-zone transfer; or abroad by export (no duty).</li></ol>
+<h4>Controls & compliance</h4>
+<ul><li>The operator must keep an <b>Inventory Control and Recordkeeping System (ICRS)</b> that tracks every admission, transfer, production consumption and removal.</li>
+<li>An annual reconciliation and an annual report to the FTZ Board are required.</li>
+<li>CBP audits zones. Inventory discrepancies or unaccounted goods can lead to liquidated damages, penalties (19 U.S.C. §1586(i)) and suspension of the zone.</li></ul>
+<h4>Costs & the feasibility question</h4>
+<p>Costs include grantee fees, FTZ software, internal staff or consultants, a zone operator bond and process changes. A feasibility study weighs these against savings from re-exports, inverted tariffs, weekly-entry MPF, scrap and cash-flow deferral.</p>`],
+["How duty drawback works","Both","The drawback types, the matching logic, timelines, accelerated payment, and what can't be recovered.",`
+<p>Drawback refunds up to <b>99%</b> of duties, certain taxes and fees paid on imports when the goods, or goods made from them, are exported or destroyed. It exists so US exporters aren't priced out by duties paid on inputs.</p>
+<table><thead><tr><th>Type</th><th>Statute</th><th>When it applies</th></tr></thead><tbody>
+<tr><td>Manufacturing, direct identification</td><td>§1313(a)</td><td>Imported goods used to make an exported article</td></tr>
+<tr><td>Manufacturing, substitution</td><td>§1313(b)</td><td>Substitute goods of the same 8-digit HTS used in manufacturing</td></tr>
+<tr><td>Unused, direct identification</td><td>§1313(j)(1)</td><td>The imported goods themselves are exported or destroyed unused</td></tr>
+<tr><td>Unused, substitution</td><td>§1313(j)(2)</td><td>Commercially interchangeable goods, generally the same 8-digit HTS, are exported unused</td></tr>
+<tr><td>Rejected merchandise</td><td>§1313(c)</td><td>Goods that didn't conform to sample or specs, or were shipped without consent, are returned</td></tr></tbody></table>
+<h4>How a claim works</h4><ol><li>Identify imports (by entry and line) with duties paid.</li><li>Match them to exports or destructions under the rules for the claim type, within the time limits. Claims must be filed within 5 years of importation.</li><li>Gather proof of export (EEI, bills of lading) or destruction, and manufacturing records for manufacturing claims.</li><li>File the claim electronically in ACE. Manufacturers operate under a drawback ruling.</li><li>With a bond and CBP approval, <b>accelerated payment</b> gets refunds before the claim is liquidated, and a <b>waiver of prior notice</b> avoids notifying CBP before each export.</li><li>Keep records (generally 3 years after the claim liquidates).</li></ol>
+<h4>Key rules</h4><ul><li>A party that didn't import can still claim if import rights are transferred down the supply chain with the right documentation.</li><li>Substitution refunds are capped at the lesser of the duty on the import or on the substituted goods.</li><li>AD/CVD duties are never refundable through drawback. Other special tariffs depend on each measure's terms.</li><li>Exports to Canada and Mexico face USMCA limits on drawback.</li></ul>`],
+["Comparing duty deferral & relief programs","Import","FTZ vs. bonded warehouse vs. TIB vs. drawback vs. Chapter 98: which one fits which situation.",`
+<table><thead><tr><th>Program</th><th>What it does</th><th>Time limit</th><th>Manufacturing?</th><th>Best for</th></tr></thead><tbody>
+<tr><td>Foreign-Trade Zone</td><td>Defers duty; none on re-exports; can change the duty rate via production</td><td>None</td><td>Yes, with FTZ Board approval</td><td>High volumes, mixed domestic and export flows, inverted tariffs</td></tr>
+<tr><td>Bonded warehouse</td><td>Defers duty while goods are stored; none if exported</td><td>Up to 5 years</td><td>Only in a manufacturing warehouse, and only for export</td><td>Storage pending sale or export, simple manipulation</td></tr>
+<tr><td>TIB</td><td>Duty-free temporary entry under bond</td><td>1 year, extendable up to 3 years total</td><td>No (limited processing only)</td><td>Samples, testing, repair, exhibitions</td></tr>
+<tr><td>Duty drawback</td><td>Refunds duty already paid</td><td>Claim within 5 years</td><td>Yes (manufacturing drawback)</td><td>Companies that pay duty, then export or destroy</td></tr>
+<tr><td>Chapter 98 (9801/9802)</td><td>Duty-free return of US goods; duty only on foreign value added</td><td>Per transaction</td><td>Assembly abroad (9802)</td><td>US goods sent abroad for processing and returned</td></tr></tbody></table>
+<p>Bonded warehouses come in 11 classes. Examples are private importer warehouses, public warehouses, manufacturing warehouses for export, warehouses for cleaning, sorting and repacking, and duty-free stores.</p>`]]],
+["Export controls & sanctions mechanics",[
+["Making an export license decision","Export","The step-by-step analysis behind “do we need a license?” for a product, software or technology.",`
+<p>BIS frames it as five questions: <b>What</b> is it? <b>Where</b> is it going? <b>Who</b> will receive it? <b>What</b> will they do with it? <b>What else</b> do they do?</p>
+<ol><li><b>Jurisdiction.</b> Is the item on the USML (ITAR) or “specially designed” for a defense article? If not, is it subject to the EAR, and not excluded (for example, published information)? If unclear, request a Commodity Jurisdiction.</li>
+<li><b>Classification.</b> Find the ECCN by matching technical parameters, or confirm EAR99. ITAR items get a USML category.</li>
+<li><b>Country Chart.</b> Read the ECCN's reasons for control, then check the Commerce Country Chart for the destination. An “X” means a license is required unless an exception applies.</li>
+<li><b>Parties & end use.</b> Screen everyone against the Entity List, Denied Persons List, Unverified List, MEU List and SDN List. Check Part 744 end-use controls (military, WMD, certain advanced computing) and resolve red flags.</li>
+<li><b>Embargoes.</b> Check Part 746 and OFAC rules for comprehensively sanctioned destinations, which can catch even EAR99 items.</li>
+<li><b>License exception.</b> If a license is needed, see whether an exception in Part 740 (e.g. LVS, TMP, RPL, ENC, STA) applies, meeting all its conditions.</li>
+<li><b>Apply.</b> Otherwise apply through SNAP-R (BIS) or DECCS (ITAR). Processing takes weeks to months. Licenses carry provisos to track.</li>
+<li><b>Ship & document.</b> File EEI where required with the ECCN and license or exception, add the Destination Control Statement, and keep records for 5 years.</li></ol>
+<h4>Don't forget technology</h4>
+<p>Emailing drawings, giving foreign colleagues server access, or showing technical data to a foreign national employee in the US can all be exports or <b>deemed exports</b>. That's why companies run Technology Control Plans.</p>
+<h4>Reexports & foreign-made items</h4>
+<p>US controls follow the item. A US-origin item resold from Germany to a third country is a reexport subject to the EAR. Foreign-made items can also be caught if they contain more than the de minimis level of controlled US content, or under a Foreign Direct Product Rule.</p>`],
+["How US sanctions work","Both","Who is covered, what blocking means, the 50% rule, licenses, reporting, and how sanctions differ from export controls.",`
+<h4>Types of programs</h4><ul><li><b>Comprehensive:</b> broad embargoes on a country or region (e.g. Cuba, Iran, North Korea). Nearly all dealings by US persons are prohibited.</li><li><b>List-based:</b> targeting specific people and entities on the SDN List, wherever they are.</li><li><b>Sectoral & activity-based:</b> narrower restrictions on certain types of dealings (debt, equity, services) with entities in certain sectors.</li></ul>
+<h4>Who must comply</h4><ul><li><b>US persons:</b> US citizens and permanent residents anywhere, US-organized companies and their foreign branches, and anyone in the US.</li><li>Some programs also cover foreign subsidiaries of US companies (Cuba, Iran).</li><li><b>Non-US persons</b> can violate US sanctions by causing a US person to violate them, for example by routing US-dollar payments through US banks.</li><li><b>Secondary sanctions</b> threaten penalties against non-US persons who deal with certain targets, even with no US connection.</li><li><b>Facilitation:</b> US persons can't approve, finance or help a foreign person do what they themselves couldn't do.</li></ul>
+<h4>Blocking vs. rejecting</h4><p>Property and interests in property of an SDN that come into a US person's possession must be <b>blocked</b> (frozen) and reported to OFAC within 10 business days. Prohibited transactions that don't involve blockable property are <b>rejected</b> and also reported.</p>
+<h4>The 50% rule</h4><p>Any entity owned 50% or more, directly or indirectly, individually or in total, by one or more blocked persons is itself blocked, even if it's not on the list. Ownership research is part of screening.</p>
+<h4>Licenses</h4><ul><li><b>General licenses</b> are published authorizations anyone can use if they meet the conditions (e.g. for humanitarian trade or wind-down periods).</li><li><b>Specific licenses</b> are issued to an applicant for a particular activity.</li></ul>
+<h4>Enforcement</h4><p>Civil liability is strict (no intent required). OFAC weighs whether a case is egregious and whether it was voluntarily disclosed. The statute of limitations and recordkeeping period are both 10 years.</p>
+<h4>Sanctions vs. export controls</h4><p>Export controls attach to <b>items</b> (goods, software, technology) and where and to whom they go. Sanctions attach to <b>people and transactions</b>, including services, payments and investments, even when no goods move. Most trade compliance programs manage both together through screening.</p>`]]]
+]},
+{id:'projects',name:'Project types',intro:'The engagements a trade advisory team is hired to do, grouped by what the client is trying to achieve. Each lists typical deliverables and the data or inputs you will need.',g:[
+["Duty savings & recovery",[
+["Duty drawback program","Both","Recovers up to 99% of duties paid on imports that are later exported or destroyed. Feasibility study, data matching of imports to exports, claim preparation in ACE, and an ongoing claim program.",{Deliverables:"Refund estimate, claim files, written procedures",Inputs:"ACE entry data, export records, BOMs, inventory records"}],
+["Foreign-Trade Zone feasibility & activation","Import","Models FTZ benefits (inverted tariffs, duty-free re-exports, scrap and waste, weekly-entry MPF savings, cash-flow deferral), then supports the FTZ Board application, CBP activation and inventory controls.",{Deliverables:"Savings model, application, inventory-control procedures",Inputs:"Import volumes and rates, flows to US market vs. export"}],
+["FTA qualification & utilization","Both","Finds products that qualify for USMCA or other FTAs but aren't claimed, runs rules-of-origin analysis (tariff shift, RVC), collects supplier support, and files post-importation claims. On exports, certifies origin so customers can claim preference.",{Deliverables:"Qualification analyses, certifications, savings estimate",Inputs:"BOMs with HTS and origin of inputs, cost data, supplier declarations"}],
+["First sale for export","Import","Values goods at the factory-to-middleman price in multi-tier supply chains. Tests whether the first sale is bona fide and clearly destined for the US, and builds the documentation package.",{Deliverables:"Eligibility assessment, documentation protocol, savings estimate",Inputs:"Factory invoices, contracts, payment proof, production records"}],
+["Valuation optimization","Import","Removes non-dutiable costs from declared value (international freight, buying commissions, certain post-import charges) and confirms assists and royalties are handled correctly.",{Deliverables:"Value build-up review, corrected declaration approach",Inputs:"Invoices, contracts, intercompany agreements, freight data"}],
+["Duty refund recovery","Import","Finds overpaid duties and recovers them through post summary corrections, protests, reconciliation or court-ordered refunds, while tracking liquidation and protest deadlines.",{Deliverables:"Refund inventory, filings, deadline tracker",Inputs:"ACE data, liquidation dates, classification and rate history"}],
+["Tariff exclusion & inclusion requests","Import","Prepares requests and comments in Section 301, Section 232 and similar processes, and monitors grants, expirations and renewals.",{Deliverables:"Requests and comments, exclusion tracker",Inputs:"Product specs, sourcing data, domestic availability evidence"}],
+["Temporary import programs","Both","Sets up TIB, ATA Carnet and Chapter 98 (9801/9802) treatment for samples, repairs, US goods returned and goods assembled abroad.",{Deliverables:"Eligibility review, procedures",Inputs:"Shipment types, repair and return flows"}]]],
+["Tariff & supply chain strategy",[
+["Tariff impact modeling","Import","Maps import spend by HTS and origin, layers on special tariffs (232, 301, AD/CVD) and models scenarios for new or changing measures.",{Deliverables:"Exposure model, dashboards, mitigation options",Inputs:"ACE ES-003 data, spend forecasts, sourcing plans"}],
+["Origin planning & substantial transformation","Import","Determines origin when production moves or is split across countries, and supports binding ruling requests to lock in the answer.",{Deliverables:"Origin memos, ruling requests",Inputs:"Process flows, BOMs, cost data by step"}],
+["Sourcing & supply chain reconfiguration","Both","Compares alternative sourcing or manufacturing countries on duty rates, FTA access, AD/CVD and forced-labor risk, and total landed cost.",{Deliverables:"Landed-cost comparisons, country scorecards",Inputs:"Supplier quotes, freight, tariff data"}],
+["Customs & transfer pricing alignment","Import","Aligns intercompany pricing for income tax and customs: related-party value support (circumstances of sale), handling of year-end TP adjustments through reconciliation or PSCs.",{Deliverables:"Related-party valuation study, adjustment procedures",Inputs:"TP study, intercompany agreements, entry data"}],
+["Classification & tariff engineering strategy","Import","Reviews product design and specs to identify legitimate lower-duty classifications before import.",{Deliverables:"Classification options memo, ruling strategy",Inputs:"Engineering specs, samples, rulings history"}],
+["Trade operating model design","Both","Defines who owns trade decisions, how brokers are managed, what is centralized, which KPIs and controls apply, and how the function is staffed.",{Deliverables:"Target operating model, RACI, KPI set",Inputs:"Org charts, current processes, broker contracts"}]]],
+["Import compliance & risk",[
+["Classification review","Import","Tests HTS classifications across the product catalog, builds a classification database with rationale, and flags errors and exposure.",{Deliverables:"Classification matrix, findings, exposure estimate",Inputs:"Product master, specs, entry data"}],
+["Valuation & related-party review","Import","Checks declared values for missing assists, royalties, proceeds or TP adjustments, and supports related-party pricing.",{Deliverables:"Valuation findings, remediation steps",Inputs:"Invoices, contracts, royalty and assist records"}],
+["Import compliance assessment (health check)","Import","Tests a sample of entries against source documents and evaluates internal controls against CBP's Focused Assessment expectations.",{Deliverables:"Gap report, risk ranking, remediation roadmap",Inputs:"ACE data, entry packets, procedures"}],
+["Broker management & audit","Import","Selects and oversees customs brokers: SOPs, instruction letters, accuracy testing of broker-filed entries.",{Deliverables:"Broker scorecards, SOPs, audit results",Inputs:"Entry packets, broker instructions"}],
+["Focused Assessment & audit support","Import","Prepares for and manages CBP Regulatory Audit reviews, including pre-assessment surveys, sampling and corrective action plans.",{Deliverables:"Readiness assessment, audit response, CAP",Inputs:"Procedures, controls evidence, entry samples"}],
+["Prior disclosure & remediation","Import","Investigates errors, quantifies loss of revenue, prepares a prior disclosure to CBP, and fixes the root cause.",{Deliverables:"Disclosure package, loss calculation, control fixes",Inputs:"Entry data over the lookback period, corrected positions"}],
+["Forced labor & supply chain traceability","Import","Maps supply chains to raw materials, builds UFLPA and WRO documentation packages, and responds to CBP detentions.",{Deliverables:"Supply chain maps, traceability packages, detention responses",Inputs:"Supplier data, production and shipping records"}],
+["AD/CVD exposure review","Import","Screens imports against antidumping and countervailing duty orders, analyzes scope questions and tracks cash deposits and reviews.",{Deliverables:"Exposure list, scope analysis",Inputs:"Product descriptions, origin, manufacturer data"}],
+["Partner agency compliance","Import","Reviews requirements from FDA, EPA (TSCA), USDA, CPSC, FCC, the Lacey Act and others that apply to specific products.",{Deliverables:"Agency requirement matrix, procedures",Inputs:"Product catalog, materials, intended use"}],
+["CTPAT application & validation","Import","Prepares the supply chain security profile, minimum-security-criteria evidence and validation for CTPAT membership.",{Deliverables:"Security profile, gap closure plan",Inputs:"Facility security, partner vetting, IT security"}]]],
+["Export controls & sanctions",[
+["Jurisdiction & classification (ECCN) project","Export","Determines ITAR vs. EAR jurisdiction and classifies hardware, software and technology, with documented rationale.",{Deliverables:"Classification matrix, CJ or CCATS requests",Inputs:"Technical specs, engineering interviews, encryption details"}],
+["Export compliance program design or assessment","Export","Builds or tests a program against BIS's eight elements and DDTC and OFAC expectations.",{Deliverables:"ECP manual, gap assessment, training",Inputs:"Current procedures, transaction samples"}],
+["Restricted party screening","Export","Implements and tunes screening of customers, suppliers, banks and intermediaries, including ownership (OFAC 50% rule) checks.",{Deliverables:"Screening procedures, tool configuration, hit-resolution workflow",Inputs:"Customer and vendor master data"}],
+["Sanctions risk assessment","Both","Maps exposure to sanctioned countries and parties through sales, distributors, sourcing, payments and ownership.",{Deliverables:"Risk assessment, controls roadmap",Inputs:"Sales and distributor data, ownership structures"}],
+["Licensing & license management","Export","Prepares license applications and agreements (BIS, DDTC, OFAC), and tracks provisos, quantities, values and expirations.",{Deliverables:"Applications, license tracker",Inputs:"Transaction details, end-user statements"}],
+["Deemed exports & technology control plans","Export","Controls release of technology to foreign persons in the US: hiring reviews, IT access, facility controls.",{Deliverables:"TCP, deemed-export licensing analysis",Inputs:"Workforce nationality data, technology inventory"}],
+["Internal investigation & voluntary self-disclosure","Export","Investigates suspected violations, quantifies them, and prepares disclosures to BIS, DDTC or OFAC.",{Deliverables:"Investigation report, disclosure, remedial measures",Inputs:"Shipment data, emails, screening logs"}],
+["End-use / end-user due diligence","Export","Builds Know-Your-Customer and red-flag reviews to prevent diversion to prohibited users or destinations.",{Deliverables:"KYC procedures, red-flag escalation workflow",Inputs:"Customer onboarding data, order patterns"}],
+["Anti-boycott compliance","Export","Identifies boycott-related language in contracts, letters of credit and purchase orders, and sets up BIS and IRS reporting.",{Deliverables:"Review procedures, reporting process",Inputs:"Contracts, LCs, tenders"}],
+["EEI / AES filing review","Export","Tests accuracy and timeliness of export filings, including routed transactions handled by forwarders.",{Deliverables:"Error findings, corrective procedures",Inputs:"ACE export data, shipping documents"}]]],
+["Transactions & corporate events",[
+["M&A trade due diligence","Both","Assesses a target's import and export compliance, contingent liabilities (unpaid duties, penalties, export violations), FTA reliance and licenses.",{Deliverables:"Diligence report, exposure estimate, SPA considerations",Inputs:"Target's ACE data, licenses, disclosures, procedures"}],
+["Post-merger integration","Both","Combines importer numbers, bonds, brokers, licenses, screening tools and trade systems after a deal.",{Deliverables:"Integration plan, Day-1 checklist",Inputs:"Both companies' trade setups"}],
+["Market entry & entity setup","Both","Sets up importer-of-record structures, non-resident importer models, registrations (e.g. EU EORI) and VAT handling for new markets.",{Deliverables:"IOR structure memo, registration checklist",Inputs:"Planned flows, entity structure"}],
+["Divestiture & carve-out","Both","Separates trade functions, transfers licenses and rulings, and builds transition service agreements.",{Deliverables:"Separation plan, TSA terms",Inputs:"Licenses, rulings, systems inventory"}]]],
+["Technology, data & managed services",[
+["Global trade management (GTM) implementation","Both","Configures trade software for classification master data, screening, license determination, FTA qualification and customs filing interfaces.",{Deliverables:"Design, configuration, testing, cutover",Inputs:"ERP data, business processes"}],
+["Trade data analytics","Import","Analyzes ACE reports and ERP data to find errors, savings and trends, and builds dashboards.",{Deliverables:"Analytics models, dashboards",Inputs:"ACE ES-003 and other reports, ERP extracts"}],
+["Product master data cleanup","Both","Cleans and enriches HTS, ECCN, country of origin and value fields in the product master.",{Deliverables:"Clean master data, governance rules",Inputs:"Product master, specs"}],
+["Managed services","Both","Runs ongoing trade work for a client: classification, screening, drawback filing, FTA certifications, monitoring.",{Deliverables:"Service levels, periodic reporting",Inputs:"Ongoing data feeds"}]]]
+]},
+{id:'cases',name:'Case types',intro:'The enforcement matters, proceedings and disputes you will see, by forum. Advisors support the analysis, quantification and documentation; trade counsel usually leads anything in court.',g:[
+["CBP enforcement & administrative matters",[
+["Penalty case (19 U.S.C. §1592)","Import","CBP alleges material false statements or omissions. Sequence: pre-penalty notice, penalty notice, petition for mitigation (§1618). If unpaid, the government sues at the CIT.",{Forum:"CBP Fines, Penalties & Forfeitures; CIT"}],
+["Liquidated damages claim","Import","CBP claims against the customs bond for breaching a bond condition (e.g. late filing, failure to redeliver goods). Resolved by petition for cancellation or mitigation.",{Forum:"CBP"}],
+["Seizure & forfeiture","Import","Goods seized for violations (e.g. counterfeits, prohibited goods). The owner can petition, make an offer in compromise, or ask for referral to court.",{Forum:"CBP; federal district court"}],
+["Detention & exclusion","Import","CBP holds goods for admissibility questions (agency rules, forced labor, IPR). If not decided within 30 days, goods are treated as excluded and can be protested.",{Forum:"CBP"}],
+["Protest","Import","Administrative challenge to liquidation or other CBP decisions, with optional further review at a higher level. A denial can be taken to the CIT.",{Forum:"CBP; CIT"}],
+["Ruling request & internal advice","Import","Requests for a binding ruling on a prospective import, or headquarters advice on a current transaction, plus requests to reconsider rulings.",{Forum:"CBP National Commodity Specialist Division; CBP Regulations & Rulings"}],
+["CBP audits","Import","Focused Assessments, Quick Response Audits and drawback audits by CBP Regulatory Audit.",{Forum:"CBP Regulatory Audit"}],
+["EAPA evasion investigation","Import","Allegation that an importer evaded AD/CVD duties (often by transshipment). CBP can impose interim measures, then issues a determination subject to administrative review and CIT appeal.",{Forum:"CBP Trade Remedy Law Enforcement Directorate; CIT"}],
+["Forced labor detention","Import","Goods detained under a WRO, Finding or UFLPA. Responses include admissibility documentation, applicability reviews, exception requests, and petitions to modify a WRO.",{Forum:"CBP; DHS Forced Labor Enforcement Task Force"}]]],
+["Trade remedy & tariff proceedings",[
+["AD/CVD investigation","Import","Domestic industry petitions; Commerce determines dumping or subsidy margins and the ITC determines injury, each with preliminary and final phases. An affirmative outcome results in an order.",{Forum:"Commerce Enforcement & Compliance; USITC"}],
+["Administrative review","Import","Annual review of an order setting final duty rates for a period. Respondents answer questionnaires and may be verified.",{Forum:"Commerce"}],
+["New shipper review","Import","Lets a new exporter or producer get its own rate under an existing order.",{Forum:"Commerce"}],
+["Scope & circumvention inquiries","Import","Scope: does a product fall under an order? Circumvention: is the order being evaded through minor alterations or third-country or US assembly?",{Forum:"Commerce"}],
+["Changed circumstances & sunset reviews","Import","Changed circumstances: revisiting an order after a material change. Sunset: five-year review of whether to keep an order.",{Forum:"Commerce; USITC"}],
+["Section 201 safeguard","Import","ITC investigates whether rising imports seriously injure an industry; the President decides relief.",{Forum:"USITC; President"}],
+["Section 232 investigation","Import","Commerce investigates national-security threats from imports and the President decides action. Includes inclusion and exclusion processes.",{Forum:"Commerce BIS; President"}],
+["Section 301 investigation","Import","USTR investigates unfair foreign practices; actions include tariffs, with comment periods, exclusions and periodic reviews.",{Forum:"USTR"}],
+["Section 337 investigation","Import","Unfair practices in import trade, mostly patent infringement. Exclusion orders are enforced by CBP at the border.",{Forum:"USITC"}]]],
+["Export control & sanctions enforcement",[
+["BIS administrative enforcement","Export","Charging letters, settlements, civil penalties and denial orders. Temporary Denial Orders can cut off export privileges quickly.",{Forum:"BIS Office of Export Enforcement"}],
+["BIS voluntary self-disclosure resolution","Export","Resolution of a company's VSD: no action, warning letter, or penalty (with disclosure credit).",{Forum:"BIS"}],
+["DDTC consent agreement","Export","ITAR settlement typically combining a penalty with a special compliance officer, audits and remedial measures.",{Forum:"DDTC"}],
+["OFAC enforcement","Both","Outcomes range from no action and cautionary letters to findings of violation and civil penalties, calibrated by OFAC's Enforcement Guidelines (egregious vs. non-egregious).",{Forum:"OFAC"}],
+["Criminal export or sanctions case","Export","Willful violations prosecuted by DOJ, often with BIS, HSI and FBI.",{Forum:"DOJ National Security Division; US Attorneys"}],
+["Anti-boycott enforcement","Export","Penalties for furnishing prohibited boycott information or failing to report boycott requests.",{Forum:"BIS Office of Antiboycott Compliance"}]]],
+["Litigation & international disputes",[
+["Court of International Trade litigation","Both","Challenges to protest denials (28 U.S.C. §1581(a)), AD/CVD determinations (§1581(c)) and other trade actions under residual jurisdiction (§1581(i)), plus government penalty collection suits.",{Forum:"CIT; appeals to the Federal Circuit"}],
+["False Claims Act customs fraud","Import","Whistleblower (qui tam) or DOJ suits alleging an importer avoided duties (a 'reverse false claim'), with treble damages.",{Forum:"Federal district court; DOJ Civil Division"}],
+["WTO dispute settlement","Both","Government-to-government disputes over trade agreement obligations. The Appellate Body has been unable to hear appeals since 2019.",{Forum:"WTO"}],
+["USMCA dispute mechanisms","Both","Chapter 10 binational panels review AD/CVD determinations; Chapter 31 handles state-to-state disputes; the Rapid Response Labor Mechanism targets labor rights at specific facilities.",{Forum:"USMCA panels"}]]],
+["Landmark cases to know",[
+["Nissho Iwai American Corp. v. United States (Fed. Cir. 1992)","Import","Foundation of the first sale rule: an earlier sale in a multi-tier chain can be the basis for transaction value.",{}],
+["United States v. U.S. Shoe Corp. (1998)","Export","Supreme Court held the Harbor Maintenance Tax on exports violated the Constitution's Export Clause, leading to a mass refund process at the CIT.",{}],
+["United States v. Mead Corp. (2001)","Import","CBP ruling letters get only Skidmore-level weight (persuasive), not binding deference.",{}],
+["Loper Bright Enterprises v. Raimondo (2024)","Both","Overruled Chevron deference; courts now interpret ambiguous statutes themselves, which affects challenges to agency trade rules.",{}],
+["Learning Resources, Inc. v. Trump (2026)","Import","Supreme Court held IEEPA does not authorize the President to impose tariffs.",{}]]]
+]},
+{id:'organizations',name:'Organizations',intro:'Who regulates, adjudicates, advises and sets standards in global trade, and the professional groups and credentials in the field.',g:[
+["US government: imports",[
+["U.S. Customs and Border Protection (CBP)","Import","Enforces import laws and collects duties. Key offices: Office of Trade, Regulations & Rulings, Regulatory Audit, and the industry-based Centers of Excellence and Expertise (CEEs).",{},"https://www.cbp.gov/trade"],
+["Commerce, Enforcement & Compliance (ITA)","Import","Runs AD/CVD investigations and reviews and administers the FTZ Board.",{},"https://access.trade.gov"],
+["U.S. International Trade Commission (USITC)","Import","Injury determinations, Section 337 cases and the HTSUS.",{},"https://hts.usitc.gov"],
+["USTR","Both","Negotiates trade agreements and runs Section 301.",{},"https://ustr.gov"],
+["Partner Government Agencies","Import","FDA, USDA (APHIS, FSIS), EPA, CPSC, FCC, TTB, NHTSA, Fish & Wildlife and others with product-specific import rules."],
+["Forced Labor Enforcement Task Force (FLETF)","Import","DHS-led interagency group that maintains the UFLPA Entity List and strategy."],
+["Homeland Security Investigations (HSI)","Both","DHS's criminal investigators for customs fraud, smuggling and export violations."]]],
+["US government: exports & sanctions",[
+["Bureau of Industry and Security (BIS)","Export","Commerce bureau that administers the EAR. Includes Export Enforcement and the Office of Antiboycott Compliance.",{},"https://www.bis.gov"],
+["Directorate of Defense Trade Controls (DDTC)","Export","State Department office that administers the ITAR, registrations and defense licenses.",{},"https://www.pmddtc.state.gov"],
+["Office of Foreign Assets Control (OFAC)","Both","Treasury office that administers sanctions programs and the SDN List.",{},"https://ofac.treasury.gov"],
+["Census Bureau","Export","Writes the Foreign Trade Regulations and owns export statistics and EEI requirements."],
+["Department of Energy & NRC","Export","Control nuclear technology (DOE, 10 CFR Part 810) and nuclear equipment and materials (NRC)."],
+["CFIUS & outbound investment","Both","Treasury-led review of foreign investment into US businesses, and the program restricting certain US investments in sensitive technologies abroad."],
+["DOJ National Security Division","Export","Prosecutes criminal export control and sanctions violations."]]],
+["Courts",[
+["U.S. Court of International Trade (CIT)","Both","Federal court in New York with nationwide jurisdiction over customs and trade cases.",{},"https://www.cit.uscourts.gov"],
+["U.S. Court of Appeals for the Federal Circuit (CAFC)","Both","Hears appeals from the CIT and the USITC's Section 337 decisions.",{},"https://cafc.uscourts.gov"],
+["U.S. Supreme Court","Both","Final word on trade statutes and constitutional questions, e.g. tariff authority."]]],
+["International bodies & regimes",[
+["World Customs Organization (WCO)","Import","Maintains the Harmonized System and guidance on valuation, origin and the SAFE/AEO framework.",{},"https://www.wcoomd.org"],
+["World Trade Organization (WTO)","Both","Administers GATT, the Customs Valuation Agreement, the Trade Facilitation Agreement and dispute settlement.",{},"https://www.wto.org"],
+["International Chamber of Commerce (ICC)","Both","Publishes the Incoterms rules and trade finance rules (e.g. UCP 600 for letters of credit)."],
+["Multilateral export control regimes","Export","Wassenaar Arrangement (conventional arms and dual-use), MTCR (missiles), Nuclear Suppliers Group, Australia Group (chemical/biological). Most CCL entries trace to them."],
+["UN Security Council sanctions committees","Export","Set UN sanctions that member states implement in national law."],
+["OECD","Import","Publishes the Transfer Pricing Guidelines that shape intercompany pricing used in customs valuation."]]],
+["Key foreign regulators",[
+["Canada","Both","Canada Border Services Agency (CBSA); Global Affairs Canada for export controls and sanctions."],
+["Mexico","Both","ANAM (customs) and SAT (tax administration); IMMEX maquila program."],
+["European Union","Both","European Commission DG TAXUD (customs) and DG TRADE; member-state customs authorities apply the Union Customs Code."],
+["United Kingdom","Both","HMRC (customs), Export Control Joint Unit (ECJU), and OFSI and OTSI (sanctions)."],
+["China","Both","General Administration of Customs (GACC); MOFCOM for export controls, the Unreliable Entity List and countermeasures."],
+["Japan & Singapore","Both","Japan: Customs and METI (export controls). Singapore: Singapore Customs, a major transshipment and strategic-goods hub."]]],
+["Industry & professional groups",[
+["NCBFAA","Import","National Customs Brokers & Forwarders Association of America; offers the CCS and CES certifications."],
+["AAEI","Both","American Association of Exporters and Importers, a major trade advocacy group."],
+["NAFTZ","Import","National Association of Foreign-Trade Zones."],
+["COAC","Import","Commercial Customs Operations Advisory Committee, the private sector's formal advisory committee to CBP; holds public meetings."],
+["ICPA","Both","International Compliance Professionals Association, a community of trade compliance practitioners."],
+["Society for International Affairs (SIA)","Export","Export control community focused on ITAR and defense trade."],
+["NFTC, NAM, U.S. Chamber","Both","Business groups that lobby on trade policy, tariffs and export controls."],
+["CITBA","Both","Customs and International Trade Bar Association, for practitioners before the CIT."]]],
+["Credentials",[
+["Licensed Customs Broker (LCB)","Import","Federal license earned by passing CBP's broker exam. The most recognized customs credential."],
+["Certified Customs Specialist (CCS)","Import","NCBFAA certification in customs procedures."],
+["Certified Export Specialist (CES)","Export","NCBFAA certification in export procedures and controls."],
+["Export Compliance Professional (ECoP)","Export","Certification in EAR, ITAR and OFAC compliance."]]]
+]},
+{id:'laws',name:'Laws & regulations',intro:'The statutes that create trade rules and the regulations that implement them, with the parts you will cite most.',g:[
+["Import statutes",[
+["Tariff Act of 1930","Import","Title 19 U.S.C. Covers entry, valuation (§1401a), marking (§1304), liquidation (§1500, §1504), protests (§1514), penalties (§1592), recordkeeping (§1508/1509), drawback (§1313) and forced labor (§1307)."],
+["Trade Expansion Act of 1962","Import","Section 232 national security tariffs."],
+["Trade Act of 1974","Import","Section 201 safeguards, Section 301 unfair practices, and the GSP program."],
+["Trade Agreements Act of 1979","Import","Implemented the WTO valuation system and modern AD/CVD law; also governs origin for government procurement."],
+["Customs Modernization Act (1993)","Import","Created reasonable care, informed compliance and electronic filing."],
+["Foreign-Trade Zones Act (1934)","Import","Authorizes FTZs."],
+["TFTEA (2016)","Import","Drawback modernization and EAPA evasion investigations."],
+["USMCA Implementation Act (2020)","Both","Implements the United States-Mexico-Canada Agreement."],
+["Uyghur Forced Labor Prevention Act (2021)","Import","Rebuttable presumption against goods tied to Xinjiang."],
+["Lacey Act","Import","Bars trade in illegally sourced plants and wildlife; requires declarations for many plant products."]]],
+["Import regulations (19 CFR)",[
+["Part 102 & 134","Import","Rules of origin (Part 102) and country-of-origin marking (Part 134)."],
+["Parts 141–143","Import","Entry of merchandise, entry process and special entry procedures."],
+["Part 146","Import","Foreign-Trade Zones."],
+["Part 152","Import","Classification and appraisement (valuation)."],
+["Part 159","Import","Liquidation."],
+["Parts 162–163","Import","Inspection, search, seizure and prior disclosure (§162.74); recordkeeping."],
+["Parts 171–172","Import","Fines, penalties and forfeitures; liquidated damages."],
+["Parts 174 & 177","Import","Protests; administrative rulings."],
+["Part 182","Import","USMCA."],
+["Part 190","Import","Modernized drawback."],
+["Part 351 (Commerce)","Import","AD/CVD procedures. Found in 19 CFR Chapter III (Commerce), not CBP's chapter."]]],
+["Export & sanctions statutes",[
+["Export Control Reform Act of 2018 (ECRA)","Export","Statutory basis of the EAR."],
+["Arms Export Control Act (AECA)","Export","Statutory basis of the ITAR."],
+["IEEPA","Export","Basis for most sanctions programs and some EAR controls."],
+["Trading with the Enemy Act (TWEA)","Export","Basis of the Cuba embargo."],
+["Program-specific sanctions laws","Export","For example CAATSA, the Helms-Burton Act and Global Magnitsky."]]],
+["Export & sanctions regulations",[
+["EAR (15 CFR 730–774)","Export","Key parts: 734 scope, 736 General Prohibitions, 738 CCL structure and Country Chart, 740 license exceptions, 744 end-use and end-user controls (Entity List), 746 embargoes, 748 applications, 758 export clearance, 760 anti-boycott, 762 recordkeeping, 764 enforcement and VSD, 772 definitions, 774 CCL."],
+["ITAR (22 CFR 120–130)","Export","Key parts: 120 definitions, 121 USML, 122 registration, 123 hardware licenses, 124 agreements, 126 general policies (including the §126.1 prohibited countries), 127 violations and disclosures, 129 brokering."],
+["OFAC regulations (31 CFR Chapter V)","Both","Part 501 reporting and recordkeeping, plus one part per program (e.g. Part 515 Cuba, Part 560 Iran)."],
+["Foreign Trade Regulations (15 CFR Part 30)","Export","EEI filing rules."]]],
+["International agreements & foreign law",[
+["Harmonized System Convention","Import","Treaty underlying the HS nomenclature."],
+["WTO Customs Valuation Agreement","Import","Transaction-value system used by WTO members."],
+["Revised Kyoto Convention & Trade Facilitation Agreement","Import","Standards for simple, predictable customs procedures."],
+["EU Union Customs Code","Both","Regulation (EU) 952/2013, the EU's customs law."],
+["EU Dual-Use Regulation","Export","Regulation (EU) 2021/821, the EU's export control law."],
+["EU sanctions regulations","Export","Program-specific EU regulations, e.g. Regulation 833/2014 on Russia."]]]
+]},
+{id:'forms',name:'Forms & documents',intro:'The government forms and commercial documents you will see in files, audits and filings.',g:[
+["CBP import forms",[
+["CBP Form 3461","Import","Entry/Immediate Delivery: release filing."],
+["CBP Form 7501","Import","Entry Summary: classification, value, origin and duties."],
+["CBP Form 7512","Import","Transportation Entry for in-bond movements."],
+["CBP Form 5106","Import","Creates or updates an importer's record and identification number."],
+["CBP Form 301","Import","Customs bond."],
+["CBP Form 5291","Import","Customs power of attorney."],
+["CBP Form 28","Import","Request for Information."],
+["CBP Form 29","Import","Notice of Action."],
+["CBP Form 19","Import","Protest."],
+["CBP Form 4647","Import","Notice to Mark and/or Redeliver."],
+["CBP Form 214","Import","Application for FTZ admission and status designation."],
+["CBP Form 7553","Import","Notice of intent to export, destroy or return merchandise for drawback."]]],
+["Export & sanctions forms",[
+["Electronic Export Information (EEI)","Export","Export data filed in ACE; acceptance returns an ITN."],
+["BIS-748P","Export","Multipurpose application for licenses and classification (CCATS) requests, filed electronically."],
+["BIS-711","Export","Statement by Ultimate Consignee and Purchaser."],
+["BIS-621P / BIS-6051P","Export","Anti-boycott request reports (single and multiple transactions)."],
+["DS-2032","Export","ITAR registration statement."],
+["DSP-5, DSP-73, DSP-61","Export","ITAR licenses: permanent export, temporary export, temporary import."],
+["DSP-83","Export","Nontransfer and Use Certificate for significant military equipment."],
+["OFAC license application","Export","Filed through OFAC's online portal for specific licenses."]]],
+["Commercial & transport documents",[
+["Commercial invoice","Both","Seller's bill. The core customs document: parties, description, quantity, price, currency, origin."],
+["Pro forma invoice","Both","Preliminary invoice used for quotes, letters of credit and some customs purposes."],
+["Packing list","Both","Contents, weights and packaging per package."],
+["Bill of lading / air waybill","Both","Contract of carriage and receipt. An ocean B/L can be a document of title."],
+["Arrival notice","Import","Carrier's notice that cargo has arrived."],
+["Shipper's Letter of Instruction (SLI)","Export","Exporter's instructions to the forwarder, often including EEI data."],
+["Certificate of origin","Both","Attests origin, for FTA preference or a foreign country's requirements."],
+["End-user certificate / statement","Export","Buyer's assurance about end use and end user."],
+["Letter of credit","Both","Bank undertaking to pay against compliant documents."],
+["Binding ruling request & prior disclosure letter","Import","Written submissions to CBP for a ruling or a voluntary disclosure."]]]
+]},
+{id:'deadlines',name:'Deadlines & numbers',table:true,intro:'The timelines and figures people quote from memory. Figures are general rules with exceptions, so confirm before relying on them.',g:[
+["Import",[
+["Importer Security Filing (ISF)","24 hours before loading","Ocean cargo, at the foreign port","Import"],
+["Entry (release) filing","Within 15 calendar days of arrival","Or goods go to general order","Import"],
+["Entry summary & duty payment","Within 10 working days of release","Or via periodic monthly statement","Import"],
+["Formal entry threshold","Over $2,500","Lower or any value for certain goods","Import"],
+["Continuous bond amount","10% of prior-year duties, $50,000 minimum","Set by CBP's bond formula","Import"],
+["Merchandise Processing Fee","0.3464% ad valorem","Minimum and maximum adjusted annually","Import"],
+["Harbor Maintenance Fee","0.125% of value","Ocean shipments","Import"],
+["Detention decision","30 days","Undecided goods are treated as excluded","Import"],
+["Post Summary Correction","Within 300 days of entry","And at least 15 days before scheduled liquidation","Import"],
+["Liquidation","About 314 days after entry","Deemed liquidation at 1 year unless extended; up to 4 years with extensions","Import"],
+["Protest","180 days","From liquidation or the decision protested","Import"],
+["CIT summons after protest denial","180 days","From the denial","Import"],
+["Drawback claim","5 years from importation","","Import"],
+["USMCA post-importation claim","1 year from importation","","Import"],
+["§1592 statute of limitations","5 years","From the violation; for fraud, from discovery","Import"],
+["Import recordkeeping","5 years from entry","Longer for some drawback records","Import"],
+["Marking duty","10% ad valorem","For goods not properly marked","Import"]]],
+["Export & sanctions",[
+["EEI: vessel","24 hours before loading","","Export"],
+["EEI: air","2 hours before departure","","Export"],
+["EEI: truck","1 hour before arrival at the border","","Export"],
+["EEI: rail","2 hours before arrival at the border","","Export"],
+["EEI value threshold","Over $2,500 per Schedule B number","Or any value if licensed, ITAR or certain destinations","Export"],
+["EAR de minimis","25% US controlled content","10% for certain destinations","Export"],
+["BIS voluntary self-disclosure","Narrative within 180 days of initial notification","","Export"],
+["Anti-boycott request reports","Quarterly","By the last day of the month after the quarter ends","Export"],
+["EAR and ITAR recordkeeping","5 years","","Export"],
+["ITAR registration","Renewed annually","","Export"],
+["OFAC blocked property & rejected transaction reports","Within 10 business days","Plus an annual blocked property report","Export"],
+["OFAC recordkeeping & statute of limitations","10 years","","Export"]]]
+]},
+{id:'tools',name:'Tools & systems',intro:'The government portals and commercial software that trade work runs on.',g:[
+["Government systems & portals",[
+["ACE (Automated Commercial Environment)","Both","CBP's system for import and export filings, the ACE Portal and its reports (e.g. ES-003 Entry Summary Line Details, the workhorse for analytics).",{},"https://www.cbp.gov/trade"],
+["AESDirect","Export","Free EEI filing through ACE."],
+["USITC HTS search","Import","Official, current HTSUS with notes and revision history.",{},"https://hts.usitc.gov"],
+["CBP CROSS","Import","Searchable CBP rulings database.",{},"https://rulings.cbp.gov"],
+["ACCESS","Import","Commerce's AD/CVD filing and case document system.",{},"https://access.trade.gov"],
+["EDIS","Import","USITC's Electronic Document Information System for case filings."],
+["SNAP-R","Export","BIS's online system for license and classification requests."],
+["DECCS","Export","DDTC's Defense Export Control and Compliance System for ITAR registration and licensing."],
+["Consolidated Screening List search & API","Export","Free search across US export-related restricted party lists.",{},"https://www.trade.gov/consolidated-screening-list"],
+["eCFR","Both","Current, searchable Code of Federal Regulations.",{},"https://www.ecfr.gov"],
+["Census USA Trade Online","Both","US import and export statistics by HS code, country and port."]]],
+["Commercial trade software",[
+["SAP Global Trade Services (GTS)","Both","Trade module tied to SAP ERP: classification, screening, licensing, customs, FTA."],
+["Thomson Reuters ONESOURCE Global Trade","Both","GTM suite for classification, FTA management, screening and customs."],
+["E2open (including former Amber Road)","Both","Global trade management and supply chain platform."],
+["Descartes (including Visual Compliance & MK Data)","Both","Screening, customs filing and trade content."],
+["Oracle Global Trade Management","Both","GTM for Oracle environments."],
+["Tariff & rules-of-origin content providers","Import","Subscription databases of global tariffs, regulations and FTA rules."]]],
+["Analytics & everyday tools",[
+["Excel (advanced)","Both","Pivot tables, lookups and Power Query on entry and product data. Still the core tool."],
+["Power BI / Tableau","Both","Dashboards for duty spend, tariff exposure and compliance KPIs."],
+["Alteryx, SQL, Python","Both","Data prep and matching for large ACE and ERP datasets (e.g. drawback matching)."],
+["AI-assisted classification","Both","Tools that suggest HTS or ECCN codes. Outputs still need expert review and documented rationale."]]]
+]},
+{id:'glossary',name:'Glossary',glossary:true,intro:'Core terms and concepts by topic. Agencies, laws and forms have their own chapters.'},
+{id:'sources',name:'Staying current',intro:'Where trade professionals follow changes. Start with the primary government sources, and use the trade press and advisory alerts to interpret them.',g:[
+["Primary government sources",[
+["Federal Register","Both","Official publication of new tariffs, rules, AD/CVD notices and comment requests. Set email alerts by agency.",{},"https://www.federalregister.gov"],
+["CBP Cargo Systems Messaging Service (CSMS)","Import","CBP's messages to the trade on ACE and implementation of new tariffs and rules. Subscribe; the trade watches it daily.",{},"https://www.cbp.gov/trade/automated/cargo-systems-messaging-service"],
+["CBP trade pages","Import","Guidance, rulings and the Customs Bulletin and Decisions.",{},"https://www.cbp.gov/trade"],
+["USTR press releases","Both","Trade agreements, Section 301 actions and negotiations.",{},"https://ustr.gov"],
+["BIS","Export","Rules, Entity List changes, guidance and enforcement actions.",{},"https://www.bis.gov"],
+["OFAC Recent Actions","Both","New designations, general licenses, FAQs and enforcement actions.",{},"https://ofac.treasury.gov/recent-actions"],
+["DDTC","Export","ITAR rules, notices and announcements.",{},"https://www.pmddtc.state.gov"],
+["USITC HTS","Import","HTSUS updates and change records.",{},"https://hts.usitc.gov"],
+["Court of International Trade","Both","Slip opinions on classification, valuation, tariffs and trade remedies.",{},"https://www.cit.uscourts.gov"],
+["WTO & WCO","Both","Disputes, HS amendments and global customs developments.",{},"https://www.wto.org"]]],
+["Trade press & news",[
+["Inside U.S. Trade","Both","Trade policy, negotiations and tariff actions (subscription).",{},"https://insidetrade.com"],
+["International Trade Today","Import","Daily customs and trade compliance news (subscription).",{},"https://internationaltradetoday.com"],
+["Export Compliance Daily","Export","Daily export controls and sanctions news (subscription).",{},"https://exportcompliancedaily.com"],
+["Journal of Commerce (JOC)","Import","Shipping, ports, logistics and customs.",{},"https://www.joc.com"],
+["Supply Chain Dive","Both","Free supply chain and trade news.",{},"https://www.supplychaindive.com"],
+["Major outlets","Both","Reuters, Bloomberg, the Wall Street Journal and the Financial Times for tariff and sanctions headlines; Law360 and Bloomberg Law for trade litigation."]]],
+["Advisory & legal insights",[
+["Sandler, Travis & Rosenberg Trade Report","Import","Widely read daily customs and trade updates.",{},"https://www.strtrade.com"],
+["Deloitte Global Trade Advisory","Both","Your practice's own insights and service descriptions.",{},"https://www.deloitte.com/us/en/services/tax/services/global-trade-services.html"],
+["Big Four tax and trade alerts","Both","EY Global Tax Alerts, KPMG and PwC trade publications on tariff, customs and indirect tax changes.",{},"https://globaltaxnews.ey.com"],
+["Law firm trade alerts","Both","International trade groups at major law firms publish client alerts on tariffs, export controls and sanctions within days of changes."]]],
+["Events & habits",[
+["Conferences","Both","BIS Update Conference, CBP trade events, NCBFAA, AAEI and ICPA annual conferences, and COAC public meetings."],
+["A daily routine","Both","Skim CSMS, the Federal Register table of contents, OFAC Recent Actions and one trade newsletter; save anything client-relevant."],
+["Email subscriptions","Both","CBP CSMS (GovDelivery), BIS and OFAC email lists, and Federal Register alerts by agency or docket."]]]
+]}
+];
+
+/* glossary (terms only) */
+const GL=[
+["Import · Classification","Import",[["Harmonized System (HS)","The WCO's product nomenclature. The first 6 digits are shared by 200+ countries."],["HTSUS","US 10-digit tariff schedule: the first 8 digits set the duty rate, the last 2 are statistical."],["General Rules of Interpretation (GRIs)","Six rules applied in order to classify any product. GRI 1 (headings and legal notes) always comes first."],["Section & chapter notes","Binding notes defining or excluding what a heading covers. They control over heading wording."],["Essential character (GRI 3(b))","Composite goods and sets are classified by the component giving the item its essential character."],["Explanatory Notes (ENs)","The WCO's official commentary on HS headings. Persuasive, not binding, in the US."],["Binding ruling","CBP's written determination for a prospective import, requested under 19 CFR Part 177."],["Tariff engineering","Lawfully designing a product before import so it falls into a lower-duty classification."]]],
+["Import · Valuation","Import",[["Transaction value","The primary method: price actually paid or payable for goods sold for export to the US, plus statutory additions."],["Assists","Items the buyer supplies free or at reduced cost for production (molds, tooling, materials, foreign engineering). Dutiable."],["Royalties & license fees","Dutiable when related to the goods and a condition of sale."],["Proceeds","Any part of resale proceeds flowing back to the seller. Dutiable."],["Packing & selling commissions","Added if paid by the buyer and not in the price. Buying commissions are not dutiable."],["FOB vs. CIF valuation","The US excludes international freight and insurance from value (FOB basis); many countries include them (CIF)."],["Alternative valuation methods","In order: identical merchandise, similar merchandise, deductive value, computed value."],["Related-party transactions","Accepted if circumstances of sale show the relationship didn't influence price, or the price meets test values."],["First sale rule","Valuing at an earlier sale (factory to middleman) in a multi-tier chain when goods were clearly destined for the US."],["Reconciliation","Flagging entries in ACE so open elements, like value, can be finalized later."]]],
+["Import · Origin","Import",[["Country of origin","Where goods were grown, produced or manufactured. Drives rates, special tariffs, quotas and marking."],["Substantial transformation","Non-preferential origin test: processing creating a new article with a new name, character or use."],["Preferential origin","Product-specific rules in a trade agreement that must be met to claim reduced duty."],["Tariff shift","Non-originating inputs must change classification in the qualifying country."],["Regional value content (RVC)","A minimum share of value must come from the agreement region."],["Marking","Goods must be legibly marked with their country of origin in English."],["Transshipment","Routing goods through a third country to disguise origin."]]],
+["Import · Duties & special tariffs","Import",[["Ad valorem / specific / compound","A percentage of value; a fixed amount per unit; or both."],["Column 1 General, Special, Column 2","HTSUS rate columns: normal-trade-relations rate; preferential rates; rates for countries without NTR."],["Section 232","National-security tariffs or quotas after a Commerce investigation."],["Section 301","Tariffs in response to unfair foreign trade practices, imposed by USTR."],["Section 201 (safeguard)","Temporary relief from import surges that seriously injure a domestic industry."],["Antidumping duty (AD)","Offsets imports sold below normal value that injure a US industry."],["Countervailing duty (CVD)","Offsets foreign government subsidies."],["Cash deposit","Estimated AD/CVD paid at entry, finalized in administrative review."],["Stacking","How multiple special tariffs combine or exclude each other on the same product."],["Inverted tariff","When a finished product's rate is lower than its components' rates."]]],
+["Import · Entry & compliance","Import",[["Importer of Record (IOR)","The party legally responsible for the entry, duties and compliance."],["Customs broker","Licensed by CBP to conduct customs business for importers."],["Customs bond","Surety guaranteeing duties and compliance: single-transaction or continuous."],["Formal vs. informal entry","Formal entry is generally required over $2,500."],["In-bond","Moving goods under bond within the US before entry, or through the US for export."],["Liquidation","CBP's final computation of duties on an entry."],["Post Summary Correction (PSC)","Electronic correction to an entry summary before liquidation."],["Protest","Administrative challenge to a CBP decision after liquidation."],["Reasonable care","The importer's duty of due diligence in declaring goods."],["Informed compliance","CBP's duty to publish rules and guidance."],["Prior disclosure","Voluntary disclosure of a violation before CBP's formal investigation, reducing penalties."],["Loss of revenue","The duties underpaid because of a violation, the basis for penalties and tenders."],["Section 321 de minimis","Low-value shipment exemption, sharply restricted since 2025."],["Withhold Release Order (WRO)","CBP order detaining goods suspected of being made with forced labor."],["CTPAT / AEO","Trusted-trader supply chain security programs (US and international)."]]],
+["Import · Duty programs","Import",[["Drawback","Refund of up to 99% of duties on goods exported or destroyed: manufacturing, unused or rejected merchandise."],["Substitution drawback","Claiming drawback using commercially interchangeable goods (generally same 8-digit HTS) rather than the exact imported items."],["Foreign-Trade Zone (FTZ)","Area treated as outside US customs territory for duty; duty deferred until goods enter commerce."],["Privileged vs. non-privileged foreign status","Privileged: classification and value locked at admission. Non-privileged: classified when leaving the zone."],["Weekly entry","FTZ option to file one entry per week, saving MPF."],["Bonded warehouse","CBP-supervised storage deferring duty for up to 5 years."],["TIB","Temporary Importation under Bond: duty-free entry for goods exported within one year."],["9801 / 9802","US goods returned unchanged (duty-free); US components assembled abroad (duty on foreign value added)."],["ATA Carnet","International document for duty-free temporary admission of samples and equipment."]]],
+["Export · Jurisdiction & classification","Export",[["Export","Shipping or transmitting an item out of the US, including releasing technology or software electronically."],["Subject to the EAR","Items in the US, US-origin items anywhere, and some foreign items (via de minimis or FDPR). Published information is excluded."],["USML","The ITAR's 21 categories of defense articles."],["Specially designed","Key test for whether a part or component is caught by a USML or CCL entry."],["CCL","The EAR's Commerce Control List: 10 categories, 5 product groups."],["ECCN","Export Control Classification Number, e.g. 3A001: category, product group, entry number."],["CCL product groups","A systems and components; B test and production equipment; C materials; D software; E technology."],["EAR99","Subject to the EAR but not on the CCL. Usually no license except for embargoes or prohibited parties and uses."],["600-series & 9x515","Military and spacecraft items moved from the USML to the CCL."],["Commodity Jurisdiction (CJ)","DDTC determination of ITAR vs. EAR jurisdiction."],["CCATS","BIS's formal classification of an item."],["Schedule B","Census's 10-digit export statistical code. Not the same as an ECCN."]]],
+["Export · Licensing","Export",[["Reasons for control","NS, MT, NP, CB, CC, RS, AT and others: why an ECCN is controlled."],["Commerce Country Chart","Cross-references reasons for control with destinations to show if a license is needed."],["Ten General Prohibitions","The EAR's core prohibited activities."],["License exception","Authorization to export without a license if conditions are met (e.g. LVS, GBS, TMP, RPL, TSU, ENC, STA)."],["Country Groups","EAR groupings of countries (A, B, D, E) used by exceptions and policy."],["DSP-5 / TAA / MLA","ITAR permanent export license; Technical Assistance Agreement; Manufacturing License Agreement."],["Deemed export","Releasing controlled technology to a foreign person in the US counts as an export to their country."],["Reexport / in-country transfer","Moving a US-controlled item between foreign countries, or changing its end use or user within one."],["De minimis rule","Foreign items with enough controlled US content become subject to the EAR."],["Foreign Direct Product Rule (FDPR)","Foreign items made with certain US technology or software can be subject to the EAR."],["End-use controls","Licenses required by use: nuclear, missile, chem/bio, military, certain advanced computing."],["ITAR see-through rule","An ITAR part stays controlled when built into a foreign item, regardless of value."],["Provisos","Conditions attached to a license that must be tracked and followed."]]],
+["Export · Screening & sanctions","Export",[["Restricted party screening","Checking every transaction party against government lists."],["Entity List","BIS list of foreign parties needing a license for some or all items."],["Denied Persons List","Parties whose export privileges are denied."],["Unverified List","Parties BIS couldn't verify; no license exceptions allowed."],["SDN List","OFAC's Specially Designated Nationals; assets blocked."],["OFAC 50% rule","Entities owned 50% or more by blocked persons are blocked too."],["Blocking vs. rejecting","Blocked property is frozen and reported; rejected transactions are refused and reported."],["General vs. specific license","OFAC authorization for a class of transactions vs. one issued to an applicant."],["US person","US citizens and permanent residents anywhere, US entities and their foreign branches, anyone in the US."],["Red flags / KYC","Warning signs of diversion or prohibited use that must be resolved before proceeding."],["Diversion","Goods reaching an unauthorized destination or user through intermediaries."]]],
+["Export · Documentation & Incoterms","Export",[["EEI","Electronic Export Information filed in ACE."],["ITN","Internal Transaction Number confirming EEI acceptance."],["USPPI / FPPI","US and foreign principal parties in interest in an export."],["Routed export transaction","The foreign buyer's agent files EEI; the USPPI supplies data."],["Destination Control Statement","Required anti-diversion statement on invoices for controlled items."],["Incoterms","ICC rules defining where risk and cost transfer from seller to buyer. They don't transfer title."],["EXW / FCA","Buyer collects at seller's premises (risky for export control) vs. seller delivers export-cleared to the buyer's carrier."],["FOB / CIF","Sea terms: risk passes when goods are on board; under CIF the seller also pays freight and insurance."],["DAP / DDP","Delivery at destination; under DDP the seller also clears import and pays duties abroad."]]],
+["Export · Compliance","Export",[["Export Compliance Program (ECP)","Written program built on BIS's eight elements."],["Technology Control Plan (TCP)","Controls preventing unauthorized release of technology to foreign persons."],["Voluntary Self-Disclosure (VSD)","Reporting a violation to BIS, DDTC or OFAC; a major mitigating factor."],["Strict liability","Civil export and sanctions violations don't require intent."],["Anti-boycott","Rules barring participation in unsanctioned foreign boycotts and requiring reports of requests."],["Non-resident importer","A foreign company acting as importer of record in a country where it isn't established."],["Import VAT/GST","Tax most countries charge on imports; the Incoterm decides who pays and recovers it."]]]
+];
+
+let cur='overview',q='',side='All';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const hl=s=>{const e=esc(s);if(!q)return e;const r=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return e.replace(r,'<mark>$1</mark>')};
+const sideOK=s=>side==='All'||!s||s==='Both'||s===side;
+const matches=arr=>!q||arr.join(' ').toLowerCase().includes(q.toLowerCase());
+const glGroups=()=>GL.map(([g,s,items])=>[g,items.map(([n,d])=>[n,s,d])]);
+const groupsOf=sec=>sec.glossary?glGroups():(sec.g||[]);
+
+const card=([n,s,d,x,u])=>`<article class="card ${s&&s!=='Both'?s.toLowerCase():''}"><div class="ch"><h3>${hl(n)}</h3>${s?`<span class="badge ${s!=='Both'?s.toLowerCase():''}">${esc(s)}</span>`:''}</div><p>${hl(d)}</p>${x?Object.entries(x).map(([k,v])=>`<p class="x"><b>${esc(k)}:</b> ${hl(v)}</p>`).join(''):''}${u?`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</a>`:''}</article>`;
+const table=rows=>`<table class="stack"><thead><tr><th>Item</th><th>Timing / figure</th><th>Notes</th></tr></thead><tbody>${rows.map(([a,b,c])=>`<tr><td>${hl(a)}</td><td>${hl(b)}</td><td>${hl(c)}</td></tr>`).join('')}</tbody></table>`;
+
+const strip=h=>h.replace(/<[^>]+>/g,' ');
+const ex=([t,s,sum,body])=>`<details class="ex ${s&&s!=='Both'?s.toLowerCase():''}"${q?' open':''}><summary><h3>${hl(t)}</h3><span class="badge ${s!=='Both'?s.toLowerCase():''}">${esc(s)}</span><span class="s">${hl(sum)}</span></summary><div class="body">${body}</div></details>`;
+function block(sec,g,items,crumb){
+  const rows=items.filter(it=>sideOK(sec.table?it[3]:it[1])&&matches(sec.table?it:sec.ex?[it[0],it[2],strip(it[3])]:[it[0],it[2],...Object.values(it[3]||{})]));
+  if(!rows.length)return['',0];
+  const id=sec.id+'-'+slug(g);
+  const inner=sec.table?table(rows):sec.ex?`<div class="exs">${rows.map(ex).join('')}</div>`:`<div class="grid">${rows.map(card).join('')}</div>`;
+  return[`<section class="sec" id="${id}" data-g="${esc(g)}"><h2>${crumb?`<span class="crumb">${esc(sec.name)} ›</span> `:''}${esc(g)} <small>${rows.length}</small></h2>${inner}</section>`,rows.length];
+}
+
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',(!q&&b.dataset.id===cur)?'page':'false'));
+  let html='',links=[],total=0;
+  if(q){
+    S.forEach(sec=>{if(sec.custom)return;groupsOf(sec).forEach(([g,items])=>{const[h,n]=block(sec,g,items,true);if(n){html+=h;total+=n;links.push([sec.id+'-'+slug(g),sec.name+' › '+g])}})});
+    html=`<p class="intro">${total} ${total===1?'result':'results'} for “${esc(q)}”.</p>`+(html||'<p class="empty">Nothing matches. Try a shorter word or another spelling.</p>');
+  }else{
+    const sec=S.find(s=>s.id===cur);
+    if(sec.custom){html=OVERVIEW}
+    else{
+      html=`<p class="intro">${esc(sec.intro)}</p>`;
+      groupsOf(sec).forEach(([g,items])=>{const[h,n]=block(sec,g,items,false);if(n){html+=h;links.push([sec.id+'-'+slug(g),g])}});
+      if(!links.length)html+='<p class="empty">Nothing on this side in this chapter.</p>';
+    }
+  }
+  $('#main').innerHTML=html;
+  $('#links').innerHTML=links.map(([id,t])=>`<button data-to="${esc(id)}">${esc(t)}</button>`).join('');
+  const go=$('#go');
+  if(go)go.innerHTML=S.filter(s=>!s.custom).map(s=>`<button data-sec="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.intro.split('. ')[0].replace(/\.$/,''))}.</span></button>`).join('');
+}
+
+function show(id){cur=S.some(s=>s.id===id)?id:'overview';q='';$('#q').value='';if(location.hash!=='#'+cur)history.replaceState(null,'','#'+cur);render();window.scrollTo({top:0})}
+$('#nav').innerHTML=S.map(s=>`<button data-id="${s.id}">${esc(s.name)}</button>`).join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)show(b.dataset.sec)});
+$('#links').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)document.getElementById(b.dataset.to)?.scrollIntoView({behavior:'smooth'})});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{side=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe($('#main'),{childList:true,subtree:true});
+show(location.hash.slice(1)||'overview');
+}
+</script>
+</body>
+</html>
