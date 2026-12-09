@@ -54,7 +54,7 @@ a{color:var(--exp)}
 </div></header>
 
 <style>
-main{padding-block:28px 64px}
+main.wrap{padding-top:32px;padding-bottom:64px}
 .head{margin-bottom:22px}
 .head h2{font-size:clamp(28px,3.6vw,38px)}
 .head p{margin:8px 0 0;color:var(--mute);max-width:75ch}
@@ -151,7 +151,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;c
 <footer><div class="wrap">A reference summarizing US and international trade law at a general level. It is not legal advice. Thresholds, rates, deadlines and program status change, so verify against the official sources linked in each entry before relying on them.</div></footer>
 
 <script src="content/chapters.js"></script>
-<script src="content/projects.js"></script>
+<script src="content/projects-a.js"></script>
+<script src="content/projects-b.js"></script>
 <script>
 {
 const TR=window.TR,CH=TR.chapters,ALL=[],BY={};
@@ -212,6 +213,7 @@ function render(){
   let it=sel&&flat.find(x=>x.id===sel);
   if(!it&&wide())it=flat[0];
   const showList=wide()||!sel||!it, showDet=it&&(wide()||sel);
+  if(!wide()&&showDet)head='';
   main.innerHTML=head+`<div class="split">${showList?`<nav class="list" aria-label="Entries">${listHTML(groups,it&&it.id)}</nav>`:''}${showDet?`<div class="detail" id="detail">${detailHTML(it,flat)}</div>`:''}</div>`;
   const d=$('#detail');if(d)d.scrollTop=0;
 }
